@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
+/* Pakistan/Middle East Optimized Styles */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #0a0118;
+  --foreground: #ffffff;
+  --primary: #00d9ff;
+  --secondary: #8b5cf6;
+  --accent: #f59e0b;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0a0118 0%, #1a0b2e 50%, #16213e 100%);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* High Contrast for Better Visibility on Low-End Devices */
+body {
+  min-height: 100vh;
+  background-attachment: fixed;
+}
+
+/* Large Touch Targets for Mobile (Pakistan Market) */
+button,
+a {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* Vibrant Colors for Local Aesthetic */
+.btn-primary {
+  @apply bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-cyan-500/50 transition-all transform hover:scale-105;
+}
+
+.btn-secondary {
+  @apply bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-purple-500/50 transition-all transform hover:scale-105;
+}
+
+.btn-success {
+  @apply bg-gradient-to-r from-green-500 to-emerald-500 hover:from-green-600 hover:to-emerald-600 text-white font-bold py-3 px-6 rounded-xl shadow-lg shadow-green-500/50 transition-all transform hover:scale-105;
+}
+
+/* Card Styles */
+.card {
+  @apply bg-gradient-to-br from-purple-900/50 to-indigo-900/50 rounded-xl p-6 border border-cyan-500/20 backdrop-blur-sm;
+}
+
+.card-hover {
+  @apply hover:border-cyan-500 hover:shadow-xl hover:shadow-cyan-500/30 transition-all duration-300;
+}
+
+/* Input Styles - Large for Easy Touch */
+input,
+textarea,
+select {
+  @apply w-full px-4 py-3 bg-black/30 border border-cyan-500/30 rounded-lg text-white placeholder-gray-500 focus:outline-none focus:border-cyan-500 focus:ring-2 focus:ring-cyan-500/50 transition-all text-base;
+}
+
+/* Loading Spinner */
+.spinner {
+  border: 3px solid rgba(0, 217, 255, 0.1);
+  border-top-color: #00d9ff;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Pulse Animation for Important Elements */
+.pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(0, 217, 255, 0.8);
+  }
+}
+
+/* Optimized Image Loading */
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Skeleton Loading */
+.skeleton {
+  @apply animate-pulse bg-gray-700/50 rounded;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00d9ff, #8b5cf6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00b8d4, #7c3aed);
+}
+
+/* Text Selection */
+::selection {
+  background-color: rgba(0, 217, 255, 0.3);
+  color: white;
+}
+
+/* Focus Visible for Accessibility */
+*:focus-visible {
+  outline: 2px solid #00d9ff;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion for Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Mobile Optimizations for 3G Networks */
+@media (max-width: 768px) {
+  /* Reduce animations on mobile */
+  .card-hover {
+    @apply hover:scale-100;
+  }
+  
+  /* Larger text for readability */
+  body {
+    font-size: 16px;
+  }
+  
+  /* Bigger buttons */
+  button,
+  .btn-primary,
+  .btn-secondary {
+    @apply py-4 px-8 text-lg;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  
+  .no-print {
+    display: none;
+  }
+}
+
+/* Utility Classes */
+.text-gradient {
+  @apply bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent;
+}
+
+.border-gradient {
+  border-image: linear-gradient(135deg, #00d9ff, #8b5cf6) 1;
+}
+
+/* Toast/Notification Styles */
+.toast {
+  @apply fixed bottom-4 right-4 bg-gradient-to-r from-purple-900 to-indigo-900 text-white px-6 py-4 rounded-xl shadow-2xl border border-cyan-500/30 z-50;
+  animation: slide-up 0.3s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Badge Styles */
+.badge {
+  @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold;
+}
+
+.badge-success {
+  @apply bg-green-500/20 text-green-300 border border-green-500/30;
+}
+
+.badge-warning {
+  @apply bg-yellow-500/20 text-yellow-300 border border-yellow-500/30;
+}
+
+.badge-error {
+  @apply bg-red-500/20 text-red-300 border border-red-500/30;
+}
+
+.badge-info {
+  @apply bg-cyan-500/20 text-cyan-300 border border-cyan-500/30;
 }
